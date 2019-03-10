@@ -40,10 +40,43 @@ ON UPDATE CASCADE・・・参照先をupdateすると参照元も同じupdateが
 ```
 ON DELETE RESTRICT
 ```
-`film`の`film_id`もしくは`category`の`category_id`が削除された場合エラー
-![キャプチャ](https://user-images.githubusercontent.com/12817245/54080916-04daeb00-433e-11e9-9f21-863a880ffffa.PNG)
+```
+mysql> delete from category where category_id=1;                                                                                                     
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`sakila`.`film_category`, CONSTRAINT `fk_film_category_category` FOREIGN KEY (`category_id`) REFERENCES `category` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+```
 ```
 ON UPDATE CASCADE
 ```
 `film`の`film_id`もしくは`category`の`category_id`が更新され場合、`film_category`もアップデートされる  
-![image](https://user-images.githubusercontent.com/12817245/54080976-7e270d80-433f-11e9-8260-27998e57d767.png)
+```
+mysql> select * from film_category where category_id=99;
+Empty set (0.00 sec)
+
+mysql> select * from category where name='Action';
++-------------+--------+---------------------+
+| category_id | name   | last_update         |
++-------------+--------+---------------------+
+|           1 | Action | 2006-02-15 04:46:27 |
++-------------+--------+---------------------+
+1 row in set (0.01 sec)
+
+mysql> update category set category_id=99 where category_id=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from category where name='Action';
++-------------+--------+---------------------+
+| category_id | name   | last_update         |
++-------------+--------+---------------------+
+|          99 | Action | 2019-03-10 14:18:45 |
++-------------+--------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from film_category where category_id=99 limit 1;
++---------+-------------+---------------------+
+| film_id | category_id | last_update         |
++---------+-------------+---------------------+
+|      19 |          99 | 2006-02-15 05:07:09 |
++---------+-------------+---------------------+
+1 row in set (0.00 sec)
+```
