@@ -37,16 +37,13 @@ ON UPDATE RESTRICT・・・参照先をupdateするときエラーにする
 ON DELETE SET NULL・・・参照先deleteすると参照元がnullにする  
 ON UPDATE CASCADE・・・参照先をupdateすると参照元も同じupdateがされる  
 #### 例題の解説
-```
-ON DELETE RESTRICT
-```
+* *ON DELETE RESTRICT*
+
 ```
 mysql> delete from category where category_id=1;                                                                                                     
 ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`sakila`.`film_category`, CONSTRAINT `fk_film_category_category` FOREIGN KEY (`category_id`) REFERENCES `category` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
 ```
-```
-ON UPDATE CASCADE
-```
+* *ON UPDATE CASCADE*
 `film`の`film_id`もしくは`category`の`category_id`が更新され場合、`film_category`もアップデートされる  
 ```
 mysql> select * from film_category where category_id=99;
