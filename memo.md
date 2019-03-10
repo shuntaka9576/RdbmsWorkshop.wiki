@@ -29,6 +29,7 @@ CONSTRAINT fk_film_category_category FOREIGN KEY (category_id) REFERENCES catego
 ```
 ### 解説
 #### 文法解説
+「参照先のテーブル」のdeleteやupdateに対して、制約を加えることが出来る
 CONSTRAINT fk_department_id・・・制約の名前  
 FOREIGN KEY (department_id)・・・どのカラムにキーを制約つけるのか（参照元）  
 REFERENCES departments (department_id)・・・どのテーブルのどのカラムを参照するか（参照先）  
