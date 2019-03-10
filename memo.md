@@ -45,4 +45,4 @@ ON DELETE RESTRICT
 ```
 ON UPDATE CASCADE
 ```
-`film_category`の`film_id`もしくは`category_id`が更新され場合、参照元もアップデートされる
+`film`の`film_id`もしくは`category`の`category_id`が更新され場合、参照元もアップデートされる
