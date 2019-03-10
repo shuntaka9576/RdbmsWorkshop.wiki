@@ -45,5 +45,5 @@ ON DELETE RESTRICT
 ```
 ON UPDATE CASCADE
 ```
-`film`の`film_id`もしくは`category`の`category_id`が更新され場合、`film_category`もアップデートされる
+`film`の`film_id`もしくは`category`の`category_id`が更新され場合、`film_category`もアップデートされる  
 ![image](https://user-images.githubusercontent.com/12817245/54080976-7e270d80-433f-11e9-8260-27998e57d767.png)
