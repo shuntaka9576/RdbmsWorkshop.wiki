@@ -37,7 +37,7 @@ ON UPDATE RESTRICT・・・参照先をupdateするときエラーにする
 ON DELETE SET NULL・・・参照先deleteすると参照元がnullにする  
 ON UPDATE CASCADE・・・参照先をupdateすると参照元も同じupdateがされる  
 #### 例題の解説
-* *ON DELETE RESTRICT* 
+* *ON DELETE RESTRICT*  
 filmのfilm_idもしくはcategoryのcategory_idの削除を試みた場合、制約エラーが出力  
 ```
 mysql> delete from category where category_id=1;                                                                                                     
