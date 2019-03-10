@@ -29,18 +29,19 @@ CONSTRAINT fk_film_category_category FOREIGN KEY (category_id) REFERENCES catego
 ```
 ### 解説
 #### 文法解説
-CONSTRAINT fk_department_id・・・制約の名前
-FOREIGN KEY (department_id)・・・どのカラムにキーを制約つけるのか（参照元）
-REFERENCES departments (department_id)・・・どのテーブルのどのカラムを参照するか（参照先）
-ON DELETE RESTRICT・・・参照先をdeleteするときエラーにする
-ON UPDATE RESTRICT・・・参照先をupdateするときエラーにする
-ON DELETE SET NULL・・・参照先deleteすると参照元がnullにする
-ON UPDATE CASCADE・・・参照先をupdateすると参照元も同じupdateがされる
+CONSTRAINT fk_department_id・・・制約の名前  
+FOREIGN KEY (department_id)・・・どのカラムにキーを制約つけるのか（参照元）  
+REFERENCES departments (department_id)・・・どのテーブルのどのカラムを参照するか（参照先）  
+ON DELETE RESTRICT・・・参照先をdeleteするときエラーにする  
+ON UPDATE RESTRICT・・・参照先をupdateするときエラーにする  
+ON DELETE SET NULL・・・参照先deleteすると参照元がnullにする  
+ON UPDATE CASCADE・・・参照先をupdateすると参照元も同じupdateがされる  
 #### 例題の解説
 ```
 ON DELETE RESTRICT
 ```
-`film_category`の`film_id`もしくは`category_id`が削除された場合エラー
+`film`の`film_id`もしくは`category`の`category_id`が削除された場合エラー
+![キャプチャ](https://user-images.githubusercontent.com/12817245/54080916-04daeb00-433e-11e9-9f21-863a880ffffa.PNG)
 ```
 ON UPDATE CASCADE
 ```
